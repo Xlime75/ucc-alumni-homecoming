@@ -96,13 +96,13 @@ export default function IntroSplash() {
 
         <div className="relative flex items-center gap-5 px-6 sm:gap-8">
           <Image
-            src="/alumni-association-04.png"
+            src="/logo/ucc-alumni-assoc-logo.png"
             alt=""
-            width={4501}
-            height={5626}
+            width={2765}
+            height={2730}
             sizes="(min-width: 640px) 160px, 112px"
             loading="eager"
-            className="h-36 w-auto object-contain sm:h-52"
+            className="h-auto w-28 object-contain sm:w-40"
           />
           <span className="h-24 w-px bg-brand-light sm:h-32" />
           <p className="font-heading text-2xl font-bold leading-tight tracking-wide text-brand-light sm:text-4xl">

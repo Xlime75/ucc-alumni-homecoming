@@ -73,12 +73,12 @@ export default function Footer() {
       >
         <div data-reveal-step="up" style={step(0)} className="flex items-start gap-4">
           <Image
-            src="/alumni-association-04.png"
+            src="/logo/ucc-alumni-assoc-logo.png"
             alt="Unida Christian Colleges Alumni Association logo"
-            width={4501}
-            height={5626}
+            width={2765}
+            height={2730}
             sizes="80px"
-            className="h-24 w-auto shrink-0 object-contain"
+            className="h-auto w-20 shrink-0 object-contain"
           />
 
           <div>

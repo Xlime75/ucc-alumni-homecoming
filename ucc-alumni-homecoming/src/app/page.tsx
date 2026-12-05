@@ -6,6 +6,7 @@ import IntroSplash from "@/components/home/intro-splash";
 import ScrollReveal from "@/components/home/scroll-reveal";
 import HeroSlideshow from "@/components/home/hero-slideshow";
 import YearbookFan from "@/components/home/yearbook-fan";
+import HeroMeasure from "@/components/home/hero-measure";
 import EventCalendar from "@/components/home/event-calendar";
 import { COPY, VENUE_LINES } from "@/components/home/event-info";
 import { CTA_PHOTOS } from "@/components/home/photos";
@@ -26,6 +27,7 @@ export default function HomePage() {
     <>
       <IntroSplash />
       <ScrollReveal />
+      <HeroMeasure />
 
       {/* HERO: with motion on, the stage stays pinned while the books fly up and
           the hero turns light (see "Hero scroll" in globals.css). */}
@@ -52,7 +54,7 @@ export default function HomePage() {
               Alumni Homecoming 2027
             </p>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="hero-actions mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/check-in"
                 className={`inline-flex min-h-11 items-center rounded-lg border border-brand-gold px-7 py-3 font-semibold text-brand-light transition-colors duration-200 hover:bg-brand-gold hover:text-brand-ink motion-reduce:transition-none ${focusRing}`}

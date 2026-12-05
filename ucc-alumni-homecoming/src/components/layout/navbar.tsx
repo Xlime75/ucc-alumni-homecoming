@@ -57,12 +57,12 @@ export default function Navbar() {
           className={`flex min-w-0 items-center gap-3 rounded-md ${focusRing}`}
         >
           <Image
-            src="/alumni-association-04.png"
+            src="/logo/ucc-alumni-assoc-logo.png"
             alt="Unida Christian Colleges Alumni Association logo"
-            width={4501}
-            height={5626}
+            width={2765}
+            height={2730}
             sizes="48px"
-            className="h-14 w-auto shrink-0 object-contain"
+            className="h-auto w-12 shrink-0 object-contain"
           />
 
           <span className="min-w-0">
