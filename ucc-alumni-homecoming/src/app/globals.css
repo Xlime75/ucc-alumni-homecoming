@@ -29,7 +29,7 @@
   }
 }
 
-/* Keeps the layout still when the ticket preview locks page scrolling. */
+/* Always reserves the scrollbar's space, so the layout never shifts sideways. */
 html {
   scrollbar-gutter: stable;
 }
@@ -74,6 +74,159 @@ html {
   32.5%,
   100% {
     opacity: 0;
+  }
+}
+
+/* ---------- Hero scroll ----------
+   The hero stage stays pinned under the navbar for 120vh of scrolling while:
+   the books fly up one by one (0-80vh), the text and buttons fade (35-70vh),
+   the photos and green fade to the page color (60-100vh), and "See more"
+   appears (90-110vh). Then the hero scrolls away into Save the Date.
+   Without scroll-driven animations or with reduced motion: the static hero. */
+.hero-book {
+  transform: translateY(var(--y0)) rotate(var(--r0));
+  transform-origin: bottom;
+}
+
+.hero-see-more {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    :root {
+      --nav-h: 5rem; /* navbar height, give or take a pixel */
+      --copy-b: 26.75rem; /* where the buttons end, from the stage top */
+      --book-h: 64vw; /* tallest book (2021), in the middle */
+    }
+
+    .hero-scroll {
+      height: calc(100svh - var(--nav-h) + 120vh);
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100svh - var(--nav-h));
+      /* How far the books rise: from under the buttons to centered in the stage,
+         leaving room for "See more" below. */
+      --rise: calc(
+        var(--copy-b) -
+          max(1rem, (100svh - var(--nav-h) - var(--book-h) - 3.5rem) / 2)
+      );
+    }
+
+    .hero-book,
+    .hero-copy,
+    .hero-bg,
+    .hero-see-more {
+      animation-timeline: scroll(root);
+      animation-fill-mode: both;
+    }
+
+    .hero-book {
+      animation-name: hero-book-rise;
+      animation-timing-function: ease-out;
+      animation-range: calc(var(--i) * 10vh) calc(var(--i) * 10vh + 40vh);
+    }
+
+    .hero-copy {
+      animation-name: hero-copy-out;
+      animation-timing-function: ease-in;
+      animation-range: 35vh 70vh;
+    }
+
+    .hero-bg {
+      animation-name: hero-bg-out;
+      animation-timing-function: linear;
+      animation-range: 60vh 100vh;
+    }
+
+    .hero-see-more {
+      display: flex;
+      animation-name: hero-see-more-in;
+      animation-timing-function: linear;
+      animation-range: 90vh 110vh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+  @supports (animation-timeline: scroll()) {
+    :root {
+      --copy-b: 26.25rem;
+      --book-h: 39vw;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 80rem) {
+  @supports (animation-timeline: scroll()) {
+    :root {
+      --book-h: 33.5rem;
+    }
+  }
+}
+
+@keyframes hero-book-rise {
+  to {
+    transform: translate(var(--x1), calc(var(--y1) - var(--rise))) rotate(var(--r1));
+  }
+}
+
+@keyframes hero-copy-out {
+  to {
+    opacity: 0;
+    transform: translateY(-3rem);
+    visibility: hidden;
+  }
+}
+
+@keyframes hero-bg-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-see-more-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- Photo carousel ----------
+   The track holds the photos twice; sliding it left by half (one full set)
+   loops seamlessly. Pauses while the cursor is over it.
+   Reduced motion: the first 3 photos, still, as in the wireframe. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-marquee {
+    animation: photo-marquee 120s linear infinite;
+  }
+  .photo-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes photo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-marquee {
+    width: auto;
+  }
+  .photo-marquee > li {
+    width: calc(100% / 3);
+  }
+  .photo-marquee > li:nth-child(n + 4) {
+    display: none;
   }
 }
 
@@ -142,6 +295,12 @@ html {
 [data-reveal="scale"] {
   --reveal-from: scale(0.92);
 }
+[data-reveal="tilt-left"] {
+  --reveal-from: translateX(-4rem) rotate(-8deg);
+}
+[data-reveal="grow"] {
+  --reveal-from: translateX(4rem) scale(0.94);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   /* Scroll-driven, where supported: tied to the scroll position. */
@@ -185,6 +344,84 @@ html {
   exit 100% {
     opacity: 0;
     transform: var(--reveal-from);
+  }
+}
+
+/* ---------- Staggered reveals ----------
+   Mark a container with data-reveal-group, and its parts with
+   data-reveal-step="up|left|pop|draw-y" plus style="--step: N". The parts
+   come in one after another (step 0 first) as the container scrolls in, and
+   go back out in reverse when scrolling back up. */
+[data-reveal-step="up"] {
+  --reveal-from: translateY(1.5rem);
+}
+[data-reveal-step="left"] {
+  --reveal-from: translateX(-2rem);
+}
+[data-reveal-step="pop"] {
+  --reveal-from: scale(0.8);
+}
+[data-reveal-step="draw-y"] {
+  --reveal-from: scaleY(0);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal-group] {
+      view-timeline-name: --reveal-group;
+    }
+    [data-reveal-step] {
+      animation: reveal-step ease-out both;
+      animation-timeline: --reveal-group;
+      animation-range: entry calc(var(--step, 0) * 10%) entry
+        calc(40% + var(--step, 0) * 10%);
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .js-reveal [data-reveal-step] {
+      transition:
+        opacity 500ms ease-out,
+        transform 500ms ease-out;
+      transition-delay: calc(var(--step, 0) * 120ms);
+    }
+    .js-reveal [data-reveal-group]:not(.is-in-view) [data-reveal-step] {
+      opacity: 0;
+      transform: var(--reveal-from);
+    }
+  }
+}
+
+@keyframes reveal-step {
+  from {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Call to action photos drift slower than the page. The photo box is 120%
+   tall (10% spare above and below), so the drift never shows an edge. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cta-parallax {
+      animation: cta-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes cta-parallax {
+  from {
+    transform: translateY(-7%);
+  }
+  to {
+    transform: translateY(7%);
   }
 }
 

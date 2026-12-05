@@ -5,11 +5,10 @@ export const EVENT_DATE = { year: 2027, monthIndex: 0, day: 30 } as const; // Sa
 
 export const EVENT_DATE_LABEL = "Saturday, January 30, 2027";
 
-// DRAFT: address written from memory, not yet confirmed.
 export const VENUE_LINES = [
   "UCC Gymnasium",
-  "Unida Christian Colleges",
-  "Anabu I-D, Imus City, Cavite",
+  "Unida St., Anabu 1-F",
+  "Imus City, Philippines 4103",
 ] as const;
 
 export const COPY = {
@@ -22,8 +21,3 @@ export const COPY = {
   // DRAFT
   venueSubheading: "Come home to where it all began.",
 } as const;
-
-// Placeholder labels until real photos arrive.
-export const HERO_PHOTOS = ["Campus grounds", "Alumni gathering", "Graduation day", "Chapel"] as const;
-export const STRIP_PHOTOS = ["Classmates", "Campus life", "Celebration"] as const;
-export const CTA_PHOTOS = ["Reunion", "Chapter friends", "Homecoming night"] as const;

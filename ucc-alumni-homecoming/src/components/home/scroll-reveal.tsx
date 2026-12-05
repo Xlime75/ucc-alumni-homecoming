@@ -3,8 +3,9 @@
 import { useEffect } from "react";
 
 // Fallback for browsers without CSS scroll-driven animations (see globals.css,
-// "Scroll reveals"): toggles .is-in-view on [data-reveal] elements in both
-// directions so sections replay every time they scroll in and out.
+// "Scroll reveals" and "Staggered reveals"): toggles .is-in-view on [data-reveal]
+// elements and [data-reveal-group] containers in both directions so sections
+// replay every time they scroll in and out.
 export default function ScrollReveal() {
   useEffect(() => {
     if (CSS.supports("animation-timeline: view()")) return;
@@ -29,7 +30,7 @@ export default function ScrollReveal() {
       { threshold: 0.15 },
     );
 
-    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => observer.observe(el));
 
     return () => {
       observer.disconnect();

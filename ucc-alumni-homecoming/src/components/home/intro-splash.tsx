@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import PhotoPlaceholder from "./photo-placeholder";
+import { INTRO_PHOTO } from "./photos";
 
 const STORAGE_KEY = "ucc-intro-seen";
 const AUTO_FADE_DELAY_MS = 2000; // matches the animation delay of .intro-splash
@@ -83,11 +83,16 @@ export default function IntroSplash() {
         suppressHydrationWarning
         className="intro-splash fixed inset-0 z-60 flex items-center justify-center overflow-hidden bg-brand-green"
       >
-        <PhotoPlaceholder
-          label="Campus photo"
-          tint="green"
-          className="absolute inset-0 scale-110 blur-md"
+        {/* Blurred campus photo: a small version is enough under the blur. */}
+        <Image
+          src={INTRO_PHOTO.src}
+          alt=""
+          fill
+          sizes="640px"
+          loading="eager"
+          className="scale-110 object-cover blur-md"
         />
+        <div className="absolute inset-0 bg-brand-green/75" />
 
         <div className="relative flex items-center gap-5 px-6 sm:gap-8">
           <Image
