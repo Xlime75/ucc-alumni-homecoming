@@ -29,6 +29,165 @@
   }
 }
 
+/* Keeps the layout still when the ticket preview locks page scrolling. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* ---------- Hero photo crossfade ----------
+   4 slides, a new one every 5s with a 1.5s crossfade (20s cycle).
+   Reduced motion: only the first photo shows, still. */
+.hero-slide {
+  opacity: 0;
+}
+
+.hero-slide:first-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide {
+    animation: hero-crossfade 20s linear infinite backwards;
+  }
+  .hero-slide:nth-child(1) {
+    animation-delay: -1.5s;
+  }
+  .hero-slide:nth-child(2) {
+    animation-delay: 3.5s;
+  }
+  .hero-slide:nth-child(3) {
+    animation-delay: 8.5s;
+  }
+  .hero-slide:nth-child(4) {
+    animation-delay: 13.5s;
+  }
+}
+
+@keyframes hero-crossfade {
+  0% {
+    opacity: 0;
+  }
+  7.5%,
+  25% {
+    opacity: 1;
+  }
+  32.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Save the Date: Jan 30 ---------- */
+.date-ripple {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .date-pulse {
+    animation: date-pulse 2.4s ease-in-out infinite;
+  }
+  .date-ripple {
+    animation: date-ripple 2.4s ease-out infinite;
+  }
+  .date-star {
+    animation: date-twinkle 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes date-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes date-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes date-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* ---------- Scroll reveals ----------
+   Mark an element with data-reveal="left|right|up|scale". Content enters as it
+   scrolls in, leaves as it scrolls out, and replays in both directions. */
+[data-reveal="left"] {
+  --reveal-from: translateX(-3rem);
+}
+[data-reveal="right"] {
+  --reveal-from: translateX(3rem);
+}
+[data-reveal="up"] {
+  --reveal-from: translateY(2.5rem);
+}
+[data-reveal="scale"] {
+  --reveal-from: scale(0.92);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll-driven, where supported: tied to the scroll position. */
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+    }
+  }
+
+  /* Fallback: scroll-reveal.tsx adds .js-reveal to <html> and toggles
+     .is-in-view both ways. Without JavaScript, content stays visible. */
+  @supports not (animation-timeline: view()) {
+    .js-reveal [data-reveal] {
+      transition:
+        opacity 600ms ease-out,
+        transform 600ms ease-out;
+    }
+    .js-reveal [data-reveal]:not(.is-in-view) {
+      opacity: 0;
+      transform: var(--reveal-from);
+    }
+  }
+}
+
+/* Explicit start and end frames: missing ones would fall back to fully visible. */
+@keyframes reveal {
+  entry 0%,
+  entry 10% {
+    opacity: 0;
+    transform: var(--reveal-from);
+    animation-timing-function: ease-out;
+  }
+  entry 90%,
+  exit 15% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  exit 90%,
+  exit 100% {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+}
+
 /* Intro screen: fades out on its own after 2s (works without JavaScript);
    intro-splash.tsx adds --leaving to fade at once on click or key press. */
 .intro-splash {

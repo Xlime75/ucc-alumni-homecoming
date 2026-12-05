@@ -1,213 +1,169 @@
-
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarDays,
-  MapPin,
-  Users,
-  QrCode,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import IntroSplash from "@/components/home/intro-splash";
+import ScrollReveal from "@/components/home/scroll-reveal";
+import HeroSlideshow from "@/components/home/hero-slideshow";
+import { HeroCamera, HeroYearbook } from "@/components/home/hero-objects";
+import EventTicket from "@/components/home/event-ticket";
+import EventCalendar from "@/components/home/event-calendar";
+import PhotoPlaceholder from "@/components/home/photo-placeholder";
+import { COPY, CTA_PHOTOS, STRIP_PHOTOS, VENUE_LINES } from "@/components/home/event-info";
 
-const features = [
-  {
-    icon: Users,
-    title: "Reconnect and Celebrate",
-    description:
-      "Gather with former classmates, teachers, staff, and friends to celebrate the memories that unite us.",
-  },
-  {
-    icon: CalendarDays,
-    title: "A Special Homecoming",
-    description:
-      "Join us on January 30, 2027, for a meaningful celebration of faith, friendship, and shared memories.",
-  },
-  {
-    icon: QrCode,
-    title: "Easy Registration and Check-in",
-    description:
-      "Register online, monitor your payment, and enjoy a convenient QR-based event attendance process.",
-  },
-];
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
+
+const goldButton = `inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-gold px-7 py-3 font-semibold text-brand-ink shadow-lg transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`;
 
 export default function HomePage() {
   return (
-    <main className="bg-[#F8F1DF] text-[#253328]">
+    <>
       <IntroSplash />
+      <ScrollReveal />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#064B36] text-[#F8E5B0]">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0A6848] via-[#064B36] to-[#02291F]" />
+      {/* HERO */}
+      <section
+        aria-labelledby="hero-heading"
+        className="relative isolate overflow-hidden bg-brand-green text-brand-light"
+      >
+        <HeroSlideshow />
+        <div aria-hidden="true" className="absolute inset-0 bg-brand-green/85" />
 
-        <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#D6A84B]/10 blur-3xl" />
-        <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#D6A84B]/10 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-6 py-24 text-center md:py-32">
-
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#E7C77D]">
+        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 text-center sm:px-6 md:pb-20 md:pt-20">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brand-gold">
             Unida Christian Colleges
           </p>
+          <div aria-hidden="true" className="mx-auto my-6 h-px max-w-xs bg-brand-gold/60" />
 
-          <div className="mx-auto my-7 h-px max-w-xs bg-gradient-to-r from-transparent via-[#D6A84B] to-transparent" />
-
-          <h1 className="font-serif text-5xl font-bold tracking-wide md:text-7xl">
+          <h1
+            id="hero-heading"
+            className="font-heading text-6xl font-bold tracking-wide sm:text-7xl md:text-8xl"
+          >
             UNIDA
           </h1>
-
-          <p className="mt-5 font-serif text-2xl italic text-[#F5DFA8] md:text-4xl">
-            Uniting Chapters through Christ
-          </p>
-
-          <p className="mt-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#E7C77D] md:text-base">
+          <p className="mt-4 font-heading text-xl sm:text-3xl">Uniting Chapters through Christ</p>
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold sm:text-base">
             One Faith. One Pag-Ibig. One Unida!
           </p>
-
-          <div className="mx-auto my-10 h-px max-w-2xl bg-gradient-to-r from-transparent via-[#D6A84B] to-transparent" />
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <div className="rounded-full bg-gradient-to-r from-[#F6D47F] to-[#C99A3C] px-7 py-3 font-serif font-bold text-[#30220C] shadow-lg">
-              JANUARY 30, 2027
-            </div>
-
-            <div className="rounded-full bg-gradient-to-r from-[#F6D47F] to-[#C99A3C] px-7 py-3 font-serif font-bold text-[#30220C] shadow-lg">
-              UCC GYMNASIUM
-            </div>
-          </div>
-
-          <h2 className="mt-12 font-serif text-2xl font-semibold tracking-widest text-[#F5DFA8] md:text-4xl">
-            ALUMNI HOMECOMING 2027
-          </h2>
-
-          <p className="mt-5 text-sm text-[#EADDBD]">
-            A celebration of faith, friendship, and generations of memories.
+          <p className="mt-8 font-heading text-2xl font-bold tracking-widest sm:text-4xl">
+            Alumni Homecoming 2027
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D6A84B] px-7 py-3 font-semibold text-[#172B20] transition hover:bg-[#EBC66F]"
-            >
-              Register Now
-              <ArrowRight size={18} />
-            </Link>
-
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/check-in"
-              className="rounded-lg border border-[#E7C77D] px-7 py-3 font-semibold text-[#F8E5B0] transition hover:bg-white/10"
+              className={`inline-flex min-h-11 items-center rounded-lg border border-brand-gold px-7 py-3 font-semibold text-brand-gold transition-colors duration-200 hover:bg-brand-gold hover:text-brand-ink motion-reduce:transition-none ${focusRing}`}
             >
-              Event Check-in
+              Check In
+            </Link>
+            <Link href="/register" className={goldButton}>
+              Register Now
+              <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          </div>
+
+          <div className="mt-14 flex items-end justify-center gap-6 lg:gap-12">
+            <HeroCamera className="hidden md:block" />
+            <EventTicket />
+            <HeroYearbook className="hidden md:block" />
+          </div>
+        </div>
+      </section>
+
+      {/* SAVE THE DATE */}
+      <section aria-labelledby="save-heading" className="overflow-x-clip py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 md:grid-cols-2 lg:gap-20">
+          <div data-reveal="left" className="mx-auto w-full max-w-sm">
+            <EventCalendar />
+          </div>
+
+          <div data-reveal="right">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-olive">
+              {COPY.saveTheDateLabel}
+            </p>
+            <h2
+              id="save-heading"
+              className="mt-3 font-heading text-4xl font-bold text-brand-ink md:text-5xl"
+            >
+              Save the Date
+            </h2>
+            <p className="mt-3 font-heading text-xl text-brand-green">{COPY.saveTheDateSubheading}</p>
+            <p className="mt-5 max-w-prose leading-7">{COPY.saveTheDateBody}</p>
+            <Link
+              href="/register"
+              className={`mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-brand-green underline-offset-4 hover:underline ${focusRing}`}
+            >
+              For more info
+              <ArrowRight aria-hidden="true" size={18} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* EVENT INFORMATION */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#9A762F]">
-            Save the Date
-          </p>
-
-          <h2 className="mt-4 font-serif text-3xl font-bold text-[#173D2B] md:text-4xl">
-            A Homecoming to Remember
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#596458]">
-            From different chapters and generations, we come together
-            once again as one Unida family. Let us celebrate the
-            friendships, faith, and memories that connect us.
-          </p>
+      {/* PHOTO STRIP: scrolls sideways on phones, three across from md */}
+      <section aria-label="Homecoming photos">
+        <div
+          tabIndex={0}
+          className={`flex snap-x snap-mandatory overflow-x-auto md:grid md:grid-cols-3 md:overflow-visible ${focusRing}`}
+        >
+          {STRIP_PHOTOS.map((label) => (
+            <div key={label} data-reveal="scale" className="w-[85%] shrink-0 snap-start md:w-auto">
+              <PhotoPlaceholder label={label} className="aspect-4/3 w-full" />
+            </div>
+          ))}
         </div>
+      </section>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-[#D6C69F] bg-white p-8 text-center shadow-sm">
-            <CalendarDays className="mx-auto text-[#A47A29]" size={32} />
-            <h3 className="mt-4 font-serif text-xl font-bold text-[#173D2B]">
-              Event Date
-            </h3>
-            <p className="mt-2 text-[#596458]">
-              January 30, 2027
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-[#D6C69F] bg-white p-8 text-center shadow-sm">
-            <MapPin className="mx-auto text-[#A47A29]" size={32} />
-            <h3 className="mt-4 font-serif text-xl font-bold text-[#173D2B]">
+      {/* EVENT VENUE */}
+      <section aria-labelledby="venue-heading" className="overflow-x-clip py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:items-center">
+          <div data-reveal="left">
+            <h2
+              id="venue-heading"
+              className="font-heading text-4xl font-bold text-brand-ink md:text-5xl"
+            >
               Event Venue
-            </h3>
-            <p className="mt-2 text-[#596458]">
-              UCC Gymnasium
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section className="bg-[#EEE5D0] px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#9A762F]">
-              Welcome Home
-            </p>
-
-            <h2 className="mt-3 font-serif text-3xl font-bold text-[#173D2B]">
-              Reconnect. Remember. Celebrate.
             </h2>
+            <p className="mt-3 font-heading text-xl text-brand-green">{COPY.venueSubheading}</p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {features.map((feature) => {
-              const Icon = feature.icon;
-
-              return (
-                <div
-                  key={feature.title}
-                  className="rounded-2xl border border-[#D6C69F] bg-[#FFFCF5] p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="inline-flex rounded-xl bg-[#E9E0C9] p-3 text-[#876323]">
-                    <Icon size={27} />
-                  </div>
-
-                  <h3 className="mt-5 font-serif text-xl font-bold text-[#173D2B]">
-                    {feature.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-[#596458]">
-                    {feature.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <address
+            data-reveal="right"
+            className="border-l-4 border-brand-gold pl-6 text-lg not-italic leading-8 md:justify-self-end"
+          >
+            {VENUE_LINES.map((line, i) => (
+              <span key={line} className={`block ${i === 0 ? "font-semibold text-brand-ink" : ""}`}>
+                {line}
+              </span>
+            ))}
+          </address>
         </div>
       </section>
 
-      {/* REGISTRATION CTA */}
-      <section className="bg-[#064B36] px-6 py-20 text-center text-[#F8E5B0]">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#D6A84B]">
-            One Faith. One Pag-Ibig. One Unida!
-          </p>
+      {/* CALL TO ACTION */}
+      <section
+        aria-labelledby="cta-heading"
+        className="relative isolate overflow-hidden border-t-2 border-brand-gold text-brand-light"
+      >
+        <div aria-hidden="true" className="absolute inset-0 grid grid-cols-3">
+          {CTA_PHOTOS.map((label) => (
+            <PhotoPlaceholder key={label} label={label} className="h-full" />
+          ))}
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-brand-green/85" />
 
-          <h2 className="mt-5 font-serif text-3xl font-bold md:text-4xl">
-            Your Chapter. Your Memories. Your Homecoming.
+        <div data-reveal="up" className="relative mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 md:py-32">
+          <h2 id="cta-heading" className="font-heading text-3xl font-bold sm:text-4xl">
+            Your chapter, your memories, your homecoming
           </h2>
-
-          <p className="mt-5 leading-7 text-[#E5DCC5]">
-            Be part of this special gathering. Register for the
-            Unida Christian Colleges Alumni Homecoming 2027.
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            Alumni Homecoming 2027
           </p>
-
-          <Link
-            href="/register"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#D6A84B] px-8 py-3 font-semibold text-[#172B20] transition hover:bg-[#EBC66F]"
-          >
-            Register for Homecoming
-            <ArrowRight size={18} />
+          <Link href="/register" className={`mt-8 ${goldButton}`}>
+            Register for homecoming
+            <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
       </section>
-
-    </main>
+    </>
   );
 }
