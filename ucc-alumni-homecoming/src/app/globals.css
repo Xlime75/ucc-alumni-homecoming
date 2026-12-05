@@ -1,21 +1,37 @@
 
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+/* Brand palette: the only colors the redesign uses (see docs/PRD.md). */
+@theme {
+  --color-brand-navy: #10264c;
+  --color-brand-light: #eeeeee;
+  --color-brand-gold: #eab549;
+  --color-brand-green: #115838;
+  --color-brand-charcoal: #404041;
+  --color-brand-olive: #736300;
+  --color-brand-green-dark: #004722;
+  --color-brand-ink: #231f20;
+}
+
+/* Fonts come from next/font in layout.tsx as CSS variables. */
+@theme inline {
+  --font-heading: var(--font-cinzel), Georgia, serif;
+  --font-body: var(--font-montserrat), Arial, Helvetica, sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-charcoal);
+  font-family: var(--font-body);
+  font-size: 1rem;
 }
