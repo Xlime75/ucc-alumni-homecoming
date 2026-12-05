@@ -7,6 +7,7 @@ import {
   Users,
   QrCode,
 } from "lucide-react";
+import IntroSplash from "@/components/home/intro-splash";
 
 const features = [
   {
@@ -32,6 +33,7 @@ const features = [
 export default function HomePage() {
   return (
     <main className="bg-[#F8F1DF] text-[#253328]">
+      <IntroSplash />
 
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-[#064B36] text-[#F8E5B0]">

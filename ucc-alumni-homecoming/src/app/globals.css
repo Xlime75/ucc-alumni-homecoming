@@ -29,6 +29,43 @@
   }
 }
 
+/* Intro screen: fades out on its own after 2s (works without JavaScript);
+   intro-splash.tsx adds --leaving to fade at once on click or key press. */
+.intro-splash {
+  animation: intro-fade-out 600ms ease-out 2s forwards;
+}
+
+/* A separate keyframe name makes the browser restart the fade from full opacity. */
+.intro-splash--leaving {
+  animation: intro-skip 400ms ease-out forwards;
+}
+
+@keyframes intro-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-skip {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none;
+  }
+}
+
 body {
   background-color: var(--color-brand-light);
   color: var(--color-brand-charcoal);
