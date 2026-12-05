@@ -29,7 +29,8 @@ export default function HomePage() {
         <div aria-hidden="true" className="absolute inset-0 bg-brand-green/85" />
 
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-14 text-center sm:px-6 md:pb-20 md:pt-20">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brand-gold">
+          {/* Small text over photos uses brand-light: gold drops below 4.5:1 over bright photos. */}
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brand-light">
             Unida Christian Colleges
           </p>
           <div aria-hidden="true" className="mx-auto my-6 h-px max-w-xs bg-brand-gold/60" />
@@ -41,7 +42,7 @@ export default function HomePage() {
             UNIDA
           </h1>
           <p className="mt-4 font-heading text-xl sm:text-3xl">Uniting Chapters through Christ</p>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold sm:text-base">
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand-light sm:text-base">
             One Faith. One Pag-Ibig. One Unida!
           </p>
           <p className="mt-8 font-heading text-2xl font-bold tracking-widest sm:text-4xl">
@@ -51,7 +52,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/check-in"
-              className={`inline-flex min-h-11 items-center rounded-lg border border-brand-gold px-7 py-3 font-semibold text-brand-gold transition-colors duration-200 hover:bg-brand-gold hover:text-brand-ink motion-reduce:transition-none ${focusRing}`}
+              className={`inline-flex min-h-11 items-center rounded-lg border border-brand-gold px-7 py-3 font-semibold text-brand-light transition-colors duration-200 hover:bg-brand-gold hover:text-brand-ink motion-reduce:transition-none ${focusRing}`}
             >
               Check In
             </Link>
@@ -155,7 +156,7 @@ export default function HomePage() {
           <h2 id="cta-heading" className="font-heading text-3xl font-bold sm:text-4xl">
             Your chapter, your memories, your homecoming
           </h2>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-light">
             Alumni Homecoming 2027
           </p>
           <Link href="/register" className={`mt-8 ${goldButton}`}>

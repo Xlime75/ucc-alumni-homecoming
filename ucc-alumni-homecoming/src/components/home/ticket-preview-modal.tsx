@@ -22,6 +22,7 @@ export default function TicketPreviewModal({ open, onClose }: TicketPreviewModal
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
+  const closeTimerRef = useRef(0);
 
   // Open: show the dialog, then flip data-state on the next frame so the
   // fade and scale-in transitions run.
@@ -58,8 +59,10 @@ export default function TicketPreviewModal({ open, onClose }: TicketPreviewModal
   // Restore page scrolling if the component unmounts while open.
   useEffect(() => {
     const frame = frameRef;
+    const closeTimer = closeTimerRef;
     return () => {
       cancelAnimationFrame(frame.current);
+      window.clearTimeout(closeTimer.current);
       document.documentElement.style.overflow = "";
     };
   }, []);
@@ -73,7 +76,7 @@ export default function TicketPreviewModal({ open, onClose }: TicketPreviewModal
     if (prefersReducedMotion()) {
       dialog.close();
     } else {
-      window.setTimeout(() => dialog.close(), CLOSE_MS);
+      closeTimerRef.current = window.setTimeout(() => dialog.close(), CLOSE_MS);
     }
   };
 
