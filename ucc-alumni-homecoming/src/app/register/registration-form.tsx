@@ -86,16 +86,16 @@ export default function RegistrationForm({
       return;
     }
 
-    const parsedBirthday = new Date(`${birthday}T00:00:00`);
+  const parsedBirthday = new Date(`${birthday}T00:00:00.000Z`);
 
-    if (
-      !birthday ||
-      Number.isNaN(parsedBirthday.getTime()) ||
-      parsedBirthday.toISOString().slice(0, 10) !== birthday
-    ) {
-      setMessage("Please enter a valid birthday.");
-      return;
-    }
+if (
+  !birthday ||
+  Number.isNaN(parsedBirthday.getTime()) ||
+  parsedBirthday.toISOString().slice(0, 10) !== birthday
+) {
+  setMessage("Please enter a valid birthday.");
+  return;
+}
 
     const phonePattern = /^(09\d{9}|\+639\d{9})$/;
 
