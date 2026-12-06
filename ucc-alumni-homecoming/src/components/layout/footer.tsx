@@ -82,10 +82,13 @@ export default function Footer() {
           />
 
           <div>
-            <p className="font-heading text-2xl font-bold tracking-wide">UCC</p>
+            <p className="font-heading text-2xl font-bold tracking-wide">
+              UCC Alumni Association
+            </p>
             <p className="mt-2 max-w-sm text-sm leading-6 text-brand-light/85">
-              Unida Christian Colleges Alumni Association, formerly Pag-ibig
-              Unida School. Uniting chapters through Christ.
+              The UCC Alumni Association is an alumni initiative organization
+              designed to unite Ambassadors from every batch and chapter of
+              Unida Christian Colleges.
             </p>
           </div>
         </div>
@@ -95,7 +98,8 @@ export default function Footer() {
             Connect
           </p>
           <p className="mt-2 text-sm leading-6 text-brand-light/85">
-            Stay in touch for homecoming news and chapter updates.
+            Follow Unida Christian Colleges&apos; official website and social
+            pages for school news and updates.
           </p>
 
           {linkGroups.map(({ owner, links }, groupIndex) => (

@@ -67,7 +67,7 @@ export default function Navbar() {
 
           <span className="min-w-0">
             <span className="block font-heading text-base font-bold leading-tight text-brand-light sm:text-lg">
-              UCC Alumni Homecoming
+              UCC Alumni Association
             </span>
             <span className="block text-sm text-brand-light/80">
               Unida Christian Colleges
