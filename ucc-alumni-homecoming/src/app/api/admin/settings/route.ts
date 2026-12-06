@@ -17,12 +17,6 @@ const settingsSchema = z
     gcashAccountName: z.string().trim().max(100).optional(),
 
     gcashAccountNumber: z.string().trim().max(30).optional(),
-
-    bankName: z.string().trim().max(100).optional(),
-
-    bankAccountName: z.string().trim().max(100).optional(),
-
-    bankAccountNumber: z.string().trim().max(50).optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one setting must be provided.",
@@ -60,10 +54,6 @@ export async function GET(request: NextRequest) {
 
         gcashAccountName: event.gcashAccountName ?? "",
         gcashAccountNumber: event.gcashAccountNumber ?? "",
-
-        bankName: event.bankName ?? "",
-        bankAccountName: event.bankAccountName ?? "",
-        bankAccountNumber: event.bankAccountNumber ?? "",
       },
     });
   } catch (error) {
@@ -126,10 +116,6 @@ export async function PATCH(request: NextRequest) {
 
         gcashAccountName: event.gcashAccountName ?? "",
         gcashAccountNumber: event.gcashAccountNumber ?? "",
-
-        bankName: event.bankName ?? "",
-        bankAccountName: event.bankAccountName ?? "",
-        bankAccountNumber: event.bankAccountNumber ?? "",
       },
     });
   } catch (error) {

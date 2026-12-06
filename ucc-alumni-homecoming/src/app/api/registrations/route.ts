@@ -78,8 +78,6 @@ const registrationSchema = z.object({
         }
       }, "Please enter a valid Facebook profile URL."),
 
-    work: z.string().trim().min(1).max(100),
-
     attendeeType: z.enum([
       "alumni",
       "former_teacher",
@@ -88,14 +86,7 @@ const registrationSchema = z.object({
     ]),
   }),
 
-  companions: z
-    .array(
-      z.object({
-        fullName: z.string().trim().min(2).max(100),
-      })
-    )
-    .max(10, "You can register a maximum of 10 companions.")
-    .default([]),
+  companions: z.array(z.never()).max(0).default([]),
 });
 
 export async function POST(request: NextRequest) {
@@ -245,7 +236,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { primaryRegistrant, companions } = validation.data;
+    const { primaryRegistrant } = validation.data;
+    const companions: { fullName: string }[] = validation.data.companions ?? [];
 
     // Find the current event configuration.
     const event = await Event.findOne({
@@ -357,7 +349,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: "Registration submitted successfully!",
+        message:
+          "Thank you for registering! You may pick up your tickets from Ms. Analee Ramos at Unida Christian Colleges.",
         registration: {
           registrationNumber,
           totalAttendees,

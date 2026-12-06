@@ -16,9 +16,6 @@ export interface IEvent {
   // Payment account details
   gcashAccountName?: string;
   gcashAccountNumber?: string;
-  bankName?: string;
-  bankAccountName?: string;
-  bankAccountNumber?: string;
 }
 
 const EventSchema = new Schema<IEvent>(
@@ -82,22 +79,6 @@ const EventSchema = new Schema<IEvent>(
       default: "",
     },
 
-    // Bank transfer details
-    bankName: {
-      type: String,
-      trim: true,
-      default: "",
-    },
-    bankAccountName: {
-      type: String,
-      trim: true,
-      default: "",
-    },
-    bankAccountNumber: {
-      type: String,
-      trim: true,
-      default: "",
-    },
   },
   {
     timestamps: true,

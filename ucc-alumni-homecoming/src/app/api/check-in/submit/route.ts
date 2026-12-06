@@ -9,7 +9,19 @@ import Registration from "@/models/Registration";
 import Attendee from "@/models/Attendee";
 import Attendance from "@/models/Attendance";
 
+const CHECK_IN_ENABLED = false;
+
 export async function POST(request: NextRequest) {
+  if (!CHECK_IN_ENABLED) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Online check-in is currently closed.",
+      },
+      { status: 403 }
+    );
+  }
+
   try {
     // 1. Authenticate the primary registrant.
     const token = await getToken({

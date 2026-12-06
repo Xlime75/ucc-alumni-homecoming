@@ -7,7 +7,19 @@ import Registration from "@/models/Registration";
 import Payment from "@/models/Payment";
 import Event from "@/models/Event";
 
+const PAYMENTS_ENABLED = false;
+
 export async function GET(request: NextRequest) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Payment services are currently closed.",
+      },
+      { status: 403 }
+    );
+  }
+
   try {
     // Authenticate using the Google session.
     const token = await getToken({
@@ -59,9 +71,7 @@ export async function GET(request: NextRequest) {
 
     // Retrieve only the payment details intended for attendees.
     const event = await Event.findOne()
-      .select(
-        "gcashAccountName gcashAccountNumber bankName bankAccountName bankAccountNumber"
-      )
+      .select("gcashAccountName gcashAccountNumber")
       .lean();
 
     return NextResponse.json({
@@ -82,11 +92,6 @@ export async function GET(request: NextRequest) {
         gcash: {
           accountName: event?.gcashAccountName ?? "",
           accountNumber: event?.gcashAccountNumber ?? "",
-        },
-        bankTransfer: {
-          bankName: event?.bankName ?? "",
-          accountName: event?.bankAccountName ?? "",
-          accountNumber: event?.bankAccountNumber ?? "",
         },
       },
 

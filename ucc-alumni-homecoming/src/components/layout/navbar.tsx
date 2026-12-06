@@ -94,7 +94,7 @@ export default function Navbar() {
               </Link>
             );
           })}
-
+          {/*
           <Link
             href="/payment"
             aria-current={pathname === "/payment" ? "page" : undefined}
@@ -102,7 +102,8 @@ export default function Navbar() {
           >
             Payment Portal
           </Link>
-
+          */}
+          {/*
           <Link
             href="/check-in"
             aria-current={pathname === "/check-in" ? "page" : undefined}
@@ -110,6 +111,7 @@ export default function Navbar() {
           >
             Check In
           </Link>
+          */}
         </div>
 
         {/* Mobile menu button */}
@@ -152,7 +154,7 @@ export default function Navbar() {
                 </Link>
               );
             })}
-
+            {/*}
             <Link
               href="/payment"
               onClick={closeMenu}
@@ -161,7 +163,8 @@ export default function Navbar() {
             >
               Payment Portal
             </Link>
-
+            */}
+            {/*
             <Link
               href="/check-in"
               onClick={closeMenu}
@@ -170,6 +173,7 @@ export default function Navbar() {
             >
               Check In
             </Link>
+            */}
           </div>
         </div>
       </nav>

@@ -34,7 +34,6 @@ type Registration = {
     email: string;
     contactNumber: string;
     facebookProfile?: string;
-    work?: string;
     attendeeType: AttendeeType;
   };
   totalAttendees: number;
@@ -474,11 +473,6 @@ export default function AdminRegistrationsPage() {
               ) : (
                 <p className="mt-1 font-medium">—</p>
               )}
-            </div>
-
-            <div>
-              <p className="text-xs text-gray-500">Work / Occupation</p>
-              <p className="mt-1 font-medium">{primary.work || "—"}</p>
             </div>
 
             <div>

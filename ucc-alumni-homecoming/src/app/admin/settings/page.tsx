@@ -13,7 +13,6 @@ import {
   AlertCircle,
   Loader2,
   Smartphone,
-  Landmark,
 } from "lucide-react";
 
 type EventSettings = {
@@ -25,9 +24,6 @@ type EventSettings = {
   checkInEnabled: boolean;
   gcashAccountName: string;
   gcashAccountNumber: string;
-  bankName: string;
-  bankAccountName: string;
-  bankAccountNumber: string;
 };
 
 export default function AdminSettingsPage() {
@@ -39,10 +35,6 @@ export default function AdminSettingsPage() {
 
   const [gcashAccountName, setGcashAccountName] = useState("");
   const [gcashAccountNumber, setGcashAccountNumber] = useState("");
-
-  const [bankName, setBankName] = useState("");
-  const [bankAccountName, setBankAccountName] = useState("");
-  const [bankAccountNumber, setBankAccountNumber] = useState("");
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -58,9 +50,6 @@ export default function AdminSettingsPage() {
     setGcashAccountName(currentSettings.gcashAccountName ?? "");
     setGcashAccountNumber(currentSettings.gcashAccountNumber ?? "");
 
-    setBankName(currentSettings.bankName ?? "");
-    setBankAccountName(currentSettings.bankAccountName ?? "");
-    setBankAccountNumber(currentSettings.bankAccountNumber ?? "");
   }, []);
 
   const loadSettings = useCallback(async () => {
@@ -117,9 +106,6 @@ export default function AdminSettingsPage() {
         setGcashAccountName(currentSettings.gcashAccountName ?? "");
         setGcashAccountNumber(currentSettings.gcashAccountNumber ?? "");
 
-        setBankName(currentSettings.bankName ?? "");
-        setBankAccountName(currentSettings.bankAccountName ?? "");
-        setBankAccountNumber(currentSettings.bankAccountNumber ?? "");
       } catch (err) {
         if (!isActive) return;
 
@@ -169,9 +155,6 @@ export default function AdminSettingsPage() {
           gcashAccountName: gcashAccountName.trim(),
           gcashAccountNumber: gcashAccountNumber.trim(),
 
-          bankName: bankName.trim(),
-          bankAccountName: bankAccountName.trim(),
-          bankAccountNumber: bankAccountNumber.trim(),
         }),
       });
 
@@ -414,77 +397,6 @@ export default function AdminSettingsPage() {
               value={gcashAccountNumber}
               onChange={(event) => setGcashAccountNumber(event.target.value)}
               placeholder="Enter GCash mobile number"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#064B36] focus:ring-2 focus:ring-[#064B36]/10"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Bank Transfer Settings */}
-      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-3">
-          <Landmark className="text-[#064B36]" size={22} />
-          <div>
-            <h2 className="text-lg font-bold text-[#10264C]">
-              Bank Transfer Details
-            </h2>
-            <p className="text-sm text-gray-500">
-              Configure the bank account displayed to attendees.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-5 space-y-4">
-          <div>
-            <label
-              htmlFor="bankName"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Bank Name
-            </label>
-            <input
-              id="bankName"
-              type="text"
-              maxLength={100}
-              value={bankName}
-              onChange={(event) => setBankName(event.target.value)}
-              placeholder="Enter bank name"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#064B36] focus:ring-2 focus:ring-[#064B36]/10"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="bankAccountName"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Bank Account Name
-            </label>
-            <input
-              id="bankAccountName"
-              type="text"
-              maxLength={100}
-              value={bankAccountName}
-              onChange={(event) => setBankAccountName(event.target.value)}
-              placeholder="Enter bank account name"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#064B36] focus:ring-2 focus:ring-[#064B36]/10"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="bankAccountNumber"
-              className="mb-2 block text-sm font-semibold text-gray-700"
-            >
-              Bank Account Number
-            </label>
-            <input
-              id="bankAccountNumber"
-              type="text"
-              maxLength={50}
-              value={bankAccountNumber}
-              onChange={(event) => setBankAccountNumber(event.target.value)}
-              placeholder="Enter bank account number"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#064B36] focus:ring-2 focus:ring-[#064B36]/10"
             />
           </div>

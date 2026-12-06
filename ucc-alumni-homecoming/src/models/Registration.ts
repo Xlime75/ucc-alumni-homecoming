@@ -20,7 +20,6 @@ export interface IRegistration {
     email: string;
     contactNumber: string;
     facebookProfile: string;
-    work: string;
   };
   totalAttendees: number;
   feePerPerson: number;
@@ -88,11 +87,6 @@ const RegistrationSchema = new Schema<IRegistration>(
         trim: true,
       },
       facebookProfile: {
-        type: String,
-        required: true,
-        trim: true,
-      },
-      work: {
         type: String,
         required: true,
         trim: true,

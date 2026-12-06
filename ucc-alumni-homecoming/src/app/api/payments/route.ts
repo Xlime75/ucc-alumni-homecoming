@@ -9,9 +9,11 @@ import connectDB from "@/lib/mongodb";
 import Registration from "@/models/Registration";
 import Payment from "@/models/Payment";
 
+const PAYMENTS_ENABLED = false;
+
 const paymentSchema = z.object({
   registrationNumber: z.string().trim().min(1).max(50),
-  paymentMethod: z.enum(["gcash", "bank_transfer"]),
+  paymentMethod: z.enum(["gcash"]),
   referenceNumber: z.string().trim().min(4).max(100),
 });
 
@@ -68,6 +70,16 @@ function identifyFile(bytes: Uint8Array) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Payment submissions are currently closed.",
+      },
+      { status: 403 }
+    );
+  }
+
   let uploadedPath: string | null = null;
 
   try {

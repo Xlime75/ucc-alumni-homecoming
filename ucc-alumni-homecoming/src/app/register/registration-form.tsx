@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 
 type AttendeeType =
   | "alumni"
@@ -62,33 +61,15 @@ export default function RegistrationForm({
   const [contactNumber, setContactNumber] = useState("");
   const [email, setEmail] = useState("");
   const [facebookProfile, setFacebookProfile] = useState("");
-  const [work, setWork] = useState("");
   const [attendeeType, setAttendeeType] =
     useState<AttendeeType>("alumni");
 
-  const [companions, setCompanions] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [result, setResult] = useState<RegistrationResult | null>(null);
 
-  const totalAttendees = 1 + companions.length;
+  const totalAttendees = 1;
   const totalAmount = totalAttendees * feePerPerson;
-
-  function addCompanion() {
-    setCompanions((previous) => [...previous, ""]);
-  }
-
-  function updateCompanion(index: number, value: string) {
-    setCompanions((previous) =>
-      previous.map((name, i) => (i === index ? value : name))
-    );
-  }
-
-  function removeCompanion(index: number) {
-    setCompanions((previous) =>
-      previous.filter((_, i) => i !== index)
-    );
-  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -143,13 +124,6 @@ export default function RegistrationForm({
       return;
     }
 
-    if (companions.some((name) => !name.trim())) {
-      setMessage(
-        "Please enter the full name of every companion or remove empty entries."
-      );
-      return;
-    }
-
     setLoading(true);
 
     try {
@@ -169,12 +143,8 @@ export default function RegistrationForm({
             contactNumber: contactNumber.trim(),
             email: email.trim(),
             facebookProfile: facebookProfile.trim(),
-            work: work.trim(),
             attendeeType,
           },
-          companions: companions.map((name) => ({
-            fullName: name.trim(),
-          })),
         }),
       });
 
@@ -200,7 +170,7 @@ export default function RegistrationForm({
       <div className="rounded-2xl bg-white p-6 shadow-lg sm:p-8">
         <div className="text-center">
           <h2 className="font-serif text-2xl font-bold text-[#064B36]">
-            Registration Submitted!
+            Registration successful
           </h2>
           <p className="mt-3 text-gray-600">{message}</p>
         </div>
@@ -236,22 +206,23 @@ export default function RegistrationForm({
         </div>
 
         <div className="mt-6 space-y-4 text-center">
-          <p className="text-sm text-gray-500">
-            Please save your registration number for future reference.
+          <p className="text-sm text-gray-600">
+            Thank you for registering!
           </p>
 
           <p className="text-sm text-gray-600">
-            You can now proceed to payment. Sign in using the same Google
-            account associated with the email address you provided during
-            registration.
+            You may pick up your tickets from Ms. Analee Ramos at Unida
+            Christian Colleges.
           </p>
 
-          <Link
-            href="/payment"
-            className="block w-full rounded-lg bg-[#064B36] px-6 py-4 font-semibold text-white transition hover:bg-[#043b2b]"
-          >
-            Proceed to Payment
-          </Link>
+          <p className="text-sm text-gray-500">
+            Payment and ticket collection instructions can be updated when the
+            payment process is officially opened.
+          </p>
+
+          <p className="text-sm text-gray-500">
+            Please save your registration number for future reference.
+          </p>
         </div>
       </div>
     );
@@ -264,7 +235,7 @@ export default function RegistrationForm({
           Registration Form
         </h2>
         <p className="mt-2 text-sm text-gray-500">
-          Please provide your information and the names of your companions.
+          Please provide your information to complete your registration.
         </p>
       </div>
 
@@ -413,19 +384,6 @@ export default function RegistrationForm({
             </div>
 
             <div>
-              <label className={labelClass}>10. Work / Occupation</label>
-              <input
-                type="text"
-                required
-                maxLength={100}
-                value={work}
-                onChange={(e) => setWork(e.target.value)}
-                placeholder="Enter your current work or occupation"
-                className={inputClass}
-              />
-            </div>
-
-            <div>
               <label className={labelClass}>Attendee Category</label>
               <select
                 required
@@ -445,60 +403,6 @@ export default function RegistrationForm({
               </p>
             </div>
           </div>
-        </section>
-
-        <section className="border-t border-gray-200 pt-6">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h3 className="font-semibold text-[#10264C]">Companions</h3>
-              <p className="mt-1 text-sm text-gray-500">
-                Add each companion who will attend with you. Only their full
-                names are required.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={addCompanion}
-              disabled={loading}
-              className="rounded-lg bg-[#064B36] px-4 py-2 text-sm font-medium text-white hover:bg-[#043b2b] disabled:opacity-50"
-            >
-              + Add
-            </button>
-          </div>
-
-          <div className="mt-4 space-y-3">
-            {companions.map((companion, index) => (
-              <div key={index} className="flex gap-2">
-                <input
-                  type="text"
-                  required
-                  minLength={2}
-                  maxLength={100}
-                  value={companion}
-                  onChange={(e) => updateCompanion(index, e.target.value)}
-                  placeholder={`Companion ${index + 1} full name`}
-                  className="min-w-0 flex-1 rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#064B36]"
-                />
-
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => removeCompanion(index)}
-                  className="rounded-lg border border-red-200 px-3 text-red-600 hover:bg-red-50 disabled:opacity-50"
-                  aria-label={`Remove companion ${index + 1}`}
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {companions.length === 0 && (
-            <p className="mt-4 text-sm italic text-gray-400">
-              No companions added.
-            </p>
-          )}
         </section>
 
         <section className="rounded-xl bg-[#F8F1DF] p-5">

@@ -4,7 +4,7 @@ import mongoose, { Schema, Model, Types } from "mongoose";
 export interface IPayment {
   registrationId: Types.ObjectId;
   amount: number;
-  paymentMethod: "gcash" | "bank_transfer" | "cash_onsite";
+  paymentMethod: "gcash" | "cash_onsite";
   referenceNumber?: string;
 
   // Legacy field for previously stored public proof URLs.
@@ -43,7 +43,7 @@ const PaymentSchema = new Schema<IPayment>(
 
     paymentMethod: {
       type: String,
-      enum: ["gcash", "bank_transfer", "cash_onsite"],
+      enum: ["gcash", "cash_onsite"],
       required: true,
     },
 
