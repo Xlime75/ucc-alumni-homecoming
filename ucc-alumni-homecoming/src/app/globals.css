@@ -1,21 +1,514 @@
 
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+/* Brand palette: the only colors the redesign uses (see docs/PRD.md). */
+@theme {
+  --color-brand-navy: #10264c;
+  --color-brand-light: #eeeeee;
+  --color-brand-gold: #eab549;
+  --color-brand-green: #115838;
+  --color-brand-charcoal: #404041;
+  --color-brand-olive: #736300;
+  --color-brand-green-dark: #004722;
+  --color-brand-ink: #231f20;
+}
+
+/* Fonts come from next/font in layout.tsx as CSS variables. */
+@theme inline {
+  --font-heading: var(--font-cinzel), Georgia, serif;
+  --font-body: var(--font-montserrat), Arial, Helvetica, sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Always reserves the scrollbar's space, so the layout never shifts sideways. */
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* ---------- Hero photo crossfade ----------
+   4 slides, a new one every 5s with a 1.5s crossfade (20s cycle).
+   Reduced motion: only the first photo shows, still. */
+.hero-slide {
+  opacity: 0;
+}
+
+.hero-slide:first-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide {
+    animation: hero-crossfade 20s linear infinite backwards;
+  }
+  .hero-slide:nth-child(1) {
+    animation-delay: -1.5s;
+  }
+  .hero-slide:nth-child(2) {
+    animation-delay: 3.5s;
+  }
+  .hero-slide:nth-child(3) {
+    animation-delay: 8.5s;
+  }
+  .hero-slide:nth-child(4) {
+    animation-delay: 13.5s;
+  }
+}
+
+@keyframes hero-crossfade {
+  0% {
+    opacity: 0;
+  }
+  7.5%,
+  25% {
+    opacity: 1;
+  }
+  32.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Hero scroll ----------
+   The hero stage stays pinned under the navbar for 120vh of scrolling while:
+   the books fly up one by one (0-80vh), the text and buttons fade (35-70vh),
+   the photos and green fade to the page color (60-100vh), and "See more"
+   appears (90-110vh). Then the hero scrolls away into Save the Date.
+   Without scroll-driven animations or with reduced motion: the static hero. */
+/* Each book sets its positions inline (yearbook-fan.tsx): --y0/--r0 at the
+   start and --x1/--y1/--r1 in the arc, plus phone versions (--p...) used
+   below 40rem, where the books are scattered over the whole screen instead. */
+.hero-book {
+  --tx0: 0px;
+  --ty0: var(--y0);
+  --tr0: var(--r0);
+  --tx1: var(--x1);
+  --ty1: var(--y1);
+  --tr1: var(--r1);
+  --ts1: 1;
+  transform: translate(var(--tx0), var(--ty0)) rotate(var(--tr0));
+  transform-origin: bottom;
+}
+
+@media (max-width: 39.99rem) {
+  .hero-book {
+    --tx0: var(--px0);
+    --ty0: var(--py0);
+    --tr0: var(--pr0);
+    --tx1: var(--px1);
+    --ty1: var(--py1);
+    --tr1: var(--pr1);
+    --ts1: var(--ps1, 1);
+    transform-origin: center;
+  }
+}
+
+.hero-see-more {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    :root {
+      /* Navbar height. hero-measure.tsx sets the real value on <html>; this
+         is only the starting guess. */
+      --nav-h: 4.5rem;
+      /* Where the buttons end, from the stage top. hero-measure.tsx sets the
+         real value on the stage; this is only the starting guess. */
+      --copy-b: 26.75rem;
+      /* Tallest book (2021), in the middle: on phones 1.08 times its
+         min(56vw, 27svh) width, at a 1.39 height-to-width ratio. */
+      --book-h: calc(1.5 * min(56vw, 27svh));
+    }
+
+    .hero-scroll {
+      height: calc(100svh - var(--nav-h) + 120vh);
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100svh - var(--nav-h));
+      /* How far the books rise: from under the buttons to centered in the stage,
+         leaving room for "See more" below. */
+      --rise: calc(
+        var(--copy-b) -
+          max(1rem, (100svh - var(--nav-h) - var(--book-h) - 2rem) / 2)
+      );
+    }
+
+    .hero-book,
+    .hero-copy,
+    .hero-actions,
+    .hero-bg,
+    .hero-see-more {
+      animation-timeline: scroll(root);
+      animation-fill-mode: both;
+    }
+
+    .hero-actions {
+      animation-name: hero-actions-out;
+      animation-timing-function: step-end;
+      animation-range: 35vh 70vh;
+    }
+
+    .hero-book {
+      animation-name: hero-book-rise;
+      animation-timing-function: ease-out;
+      animation-range: calc(var(--i) * 10vh) calc(var(--i) * 10vh + 40vh);
+    }
+
+    .hero-copy {
+      animation-name: hero-copy-out;
+      animation-timing-function: ease-in;
+      animation-range: 35vh 70vh;
+    }
+
+    .hero-bg {
+      animation-name: hero-bg-out;
+      animation-timing-function: linear;
+      animation-range: 60vh 100vh;
+    }
+
+    .hero-see-more {
+      display: flex;
+      animation-name: hero-see-more-in;
+      animation-timing-function: linear;
+      animation-range: 90vh 110vh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+  @supports (animation-timeline: scroll()) {
+    :root {
+      --copy-b: 26.25rem;
+      --book-h: 39vw;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 80rem) {
+  @supports (animation-timeline: scroll()) {
+    :root {
+      --book-h: 33.5rem;
+    }
+  }
+}
+
+@keyframes hero-book-rise {
+  to {
+    transform: translate(var(--tx1), calc(var(--ty1) - var(--rise))) rotate(var(--tr1))
+      scale(var(--ts1));
+  }
+}
+
+/* The text only fades, so screen readers still find the page's heading;
+   the buttons are also hidden at the end, so they can't be clicked unseen. */
+@keyframes hero-copy-out {
+  to {
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+}
+
+@keyframes hero-actions-out {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes hero-bg-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-see-more-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- Photo carousel ----------
+   The track holds the photos twice; sliding it left by half (one full set)
+   loops seamlessly. Pauses while the cursor is over it.
+   Reduced motion: the first 3 photos, still, as in the wireframe. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-marquee {
+    animation: photo-marquee 120s linear infinite;
+  }
+  .photo-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes photo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-marquee {
+    width: auto;
+  }
+  .photo-marquee > li {
+    width: calc(100% / 3);
+  }
+  .photo-marquee > li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* ---------- Save the Date: Jan 30 ---------- */
+.date-ripple {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .date-pulse {
+    animation: date-pulse 2.4s ease-in-out infinite;
+  }
+  .date-ripple {
+    animation: date-ripple 2.4s ease-out infinite;
+  }
+  .date-star {
+    animation: date-twinkle 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes date-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes date-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes date-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* ---------- Scroll reveals ----------
+   Mark an element with data-reveal="left|right|up|scale". Content enters as it
+   scrolls in, leaves as it scrolls out, and replays in both directions. */
+[data-reveal="left"] {
+  --reveal-from: translateX(-3rem);
+}
+[data-reveal="right"] {
+  --reveal-from: translateX(3rem);
+}
+[data-reveal="up"] {
+  --reveal-from: translateY(2.5rem);
+}
+[data-reveal="scale"] {
+  --reveal-from: scale(0.92);
+}
+[data-reveal="tilt-left"] {
+  --reveal-from: translateX(-4rem) rotate(-8deg);
+}
+[data-reveal="grow"] {
+  --reveal-from: translateX(4rem) scale(0.94);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll-driven, where supported: tied to the scroll position. */
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+    }
+  }
+
+  /* Fallback: scroll-reveal.tsx adds .js-reveal to <html> and toggles
+     .is-in-view both ways. Without JavaScript, content stays visible. */
+  @supports not (animation-timeline: view()) {
+    .js-reveal [data-reveal] {
+      transition:
+        opacity 600ms ease-out,
+        transform 600ms ease-out;
+    }
+    .js-reveal [data-reveal]:not(.is-in-view) {
+      opacity: 0;
+      transform: var(--reveal-from);
+    }
+  }
+}
+
+/* Explicit start and end frames: missing ones would fall back to fully visible. */
+@keyframes reveal {
+  entry 0%,
+  entry 10% {
+    opacity: 0;
+    transform: var(--reveal-from);
+    animation-timing-function: ease-out;
+  }
+  entry 90%,
+  exit 15% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  exit 90%,
+  exit 100% {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+}
+
+/* ---------- Staggered reveals ----------
+   Mark a container with data-reveal-group, and its parts with
+   data-reveal-step="up|left|pop|draw-y" plus style="--step: N". The parts
+   come in one after another (step 0 first) as the container scrolls in, and
+   go back out in reverse when scrolling back up. */
+[data-reveal-step="up"] {
+  --reveal-from: translateY(1.5rem);
+}
+[data-reveal-step="left"] {
+  --reveal-from: translateX(-2rem);
+}
+[data-reveal-step="pop"] {
+  --reveal-from: scale(0.8);
+}
+[data-reveal-step="draw-y"] {
+  --reveal-from: scaleY(0);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal-group] {
+      view-timeline-name: --reveal-group;
+    }
+    [data-reveal-step] {
+      animation: reveal-step ease-out both;
+      animation-timeline: --reveal-group;
+      animation-range: entry calc(var(--step, 0) * 10%) entry
+        calc(40% + var(--step, 0) * 10%);
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .js-reveal [data-reveal-step] {
+      transition:
+        opacity 500ms ease-out,
+        transform 500ms ease-out;
+      transition-delay: calc(var(--step, 0) * 120ms);
+    }
+    .js-reveal [data-reveal-group]:not(.is-in-view) [data-reveal-step] {
+      opacity: 0;
+      transform: var(--reveal-from);
+    }
+  }
+}
+
+@keyframes reveal-step {
+  from {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Call to action photos drift slower than the page. The photo box is 120%
+   tall (10% spare above and below), so the drift never shows an edge. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cta-parallax {
+      animation: cta-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes cta-parallax {
+  from {
+    transform: translateY(-7%);
+  }
+  to {
+    transform: translateY(7%);
+  }
+}
+
+/* Intro screen: fades out on its own after 2s (works without JavaScript);
+   intro-splash.tsx adds --leaving to fade at once on click or key press. */
+.intro-splash {
+  animation: intro-fade-out 600ms ease-out 2s forwards;
+}
+
+/* A separate keyframe name makes the browser restart the fade from full opacity. */
+.intro-splash--leaving {
+  animation: intro-skip 400ms ease-out forwards;
+}
+
+@keyframes intro-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-skip {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-charcoal);
+  font-family: var(--font-body);
+  font-size: 1rem;
 }
